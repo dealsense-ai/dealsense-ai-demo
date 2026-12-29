@@ -1,0 +1,31 @@
+{
+  "name": "dealsense-ai-elm-mvp",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "backend": "python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000",
+    "test:engine": "python -m pytest backend/test_financial_engine.py -v && python -m backend.test_financial_engine",
+    "test:ai": "python -m pytest backend/test_ai_module.py -v && python -m backend.test_ai_module",
+    "test:integration": "python -m pytest backend/test_system_integration.py -v && python -m backend.test_system_integration",
+    "test": "python -m pytest backend/test_financial_engine.py backend/test_ai_module.py backend/test_system_integration.py -v",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
